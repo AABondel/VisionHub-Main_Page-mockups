@@ -1,0 +1,130 @@
+
+<style>
+  .header { background: #003F2D; color: white; padding: 16px 24px; border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0; display: flex; align-items: center; justify-content: space-between; }
+  .header-title { font-size: 15px; font-weight: 500; color: white; }
+  .header-sub { font-size: 12px; color: rgba(255,255,255,0.6); }
+  .tag { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 500; }
+  .tag-green { background: #EAF3DE; color: #3B6D11; }
+  .tag-amber { background: #FAEEDA; color: #854F0B; }
+  .tag-blue { background: #E6F1FB; color: #185FA5; }
+  .metric-card { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 12px 16px; }
+  .metric-val { font-size: 22px; font-weight: 500; color: var(--color-text-primary); }
+  .metric-label { font-size: 12px; color: var(--color-text-secondary); margin-bottom: 4px; }
+  .metric-change { font-size: 12px; margin-top: 2px; }
+  .progress-bar { height: 6px; background: var(--color-border-tertiary); border-radius: 3px; margin-top: 8px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 3px; background: #003F2D; }
+  .initiative-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .initiative-row:last-child { border-bottom: none; }
+  .btn { padding: 7px 16px; border-radius: var(--border-radius-md); font-size: 13px; cursor: pointer; border: 0.5px solid var(--color-border-secondary); background: var(--color-background-primary); color: var(--color-text-primary); }
+  .btn:hover { background: var(--color-background-secondary); }
+  .btn-primary { background: #003F2D; color: white; border-color: #003F2D; }
+  .btn-primary:hover { background: #005438; }
+</style>
+
+<div style="border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); overflow: hidden;">
+
+  <div class="header">
+    <div>
+      <div class="header-title">Sustainability Dashboard</div>
+      <div class="header-sub">AstraZeneca · FY 2026</div>
+    </div>
+    <div style="display: flex; gap: 8px;">
+      <button class="btn" style="color: white; border-color: rgba(255,255,255,0.3); background: rgba(255,255,255,0.1); font-size: 12px;">Export PDF</button>
+      <button class="btn btn-primary" style="font-size: 12px;" onclick="sendPrompt('Dodaj wykres emisji CO2 do tego dashboardu')">+ Dodaj wykres ↗</button>
+    </div>
+  </div>
+
+  <div style="padding: 20px 24px; background: var(--color-background-primary);">
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 24px;">
+      <div class="metric-card">
+        <div class="metric-label">Water savings</div>
+        <div class="metric-val">2,640 m³</div>
+        <div class="metric-change" style="color: #3B6D11;">+21% vs target</div>
+        <div class="progress-bar"><div class="progress-fill" style="width: 100%;"></div></div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">GHG reduction</div>
+        <div class="metric-val">184.8 tCO₂</div>
+        <div class="metric-change" style="color: #3B6D11;">73% of target</div>
+        <div class="progress-bar"><div class="progress-fill" style="width: 73%;"></div></div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Active initiatives</div>
+        <div class="metric-val">12</div>
+        <div class="metric-change" style="color: var(--color-text-secondary);">3 pending approval</div>
+        <div class="progress-bar"><div class="progress-fill" style="width: 75%;"></div></div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">2030 target</div>
+        <div class="metric-val">7,800 m³</div>
+        <div class="metric-change" style="color: var(--color-text-secondary);">Water savings goal</div>
+        <div class="progress-bar"><div class="progress-fill" style="width: 34%;"></div></div>
+      </div>
+    </div>
+
+    <div style="background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 16px 20px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <span style="font-size: 14px; font-weight: 500;">Initiatives</span>
+        <div style="display: flex; gap: 6px;">
+          <button class="btn" style="font-size: 12px;" id="filterAll" onclick="filterRows('all')">All</button>
+          <button class="btn" style="font-size: 12px;" id="filterImpl" onclick="filterRows('implemented')">Implemented</button>
+          <button class="btn" style="font-size: 12px;" id="filterPend" onclick="filterRows('pending')">Pending</button>
+        </div>
+      </div>
+
+      <div id="initiative-list">
+        <div class="initiative-row" data-status="implemented">
+          <div>
+            <div style="font-size: 13px; font-weight: 500;">Water efficiency — welfare areas</div>
+            <div style="font-size: 12px; color: var(--color-text-secondary); margin-top: 2px;">CBC DISC · 25/02/2026</div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <span class="tag tag-green">Implemented</span>
+            <span style="font-size: 13px; color: var(--color-text-secondary);">553 m³/yr</span>
+          </div>
+        </div>
+        <div class="initiative-row" data-status="implemented">
+          <div>
+            <div style="font-size: 13px; font-weight: 500;">LED lighting replacement</div>
+            <div style="font-size: 12px; color: var(--color-text-secondary); margin-top: 2px;">CBC EDC · 25/02/2026</div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <span class="tag tag-green">Implemented</span>
+            <span style="font-size: 13px; color: var(--color-text-secondary);">37 tCO₂/yr</span>
+          </div>
+        </div>
+        <div class="initiative-row" data-status="pending">
+          <div>
+            <div style="font-size: 13px; font-weight: 500;">Solar panels — Amenities Hub</div>
+            <div style="font-size: 12px; color: var(--color-text-secondary); margin-top: 2px;">Amenities Hub · planned</div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <span class="tag tag-amber">Pending approval</span>
+            <span style="font-size: 13px; color: var(--color-text-secondary);">est. 120 tCO₂/yr</span>
+          </div>
+        </div>
+        <div class="initiative-row" data-status="pending">
+          <div>
+            <div style="font-size: 13px; font-weight: 500;">Rainwater harvesting system</div>
+            <div style="font-size: 12px; color: var(--color-text-secondary); margin-top: 2px;">CBC Gilbert · planned</div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <span class="tag tag-amber">Pending approval</span>
+            <span style="font-size: 13px; color: var(--color-text-secondary);">est. 800 m³/yr</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function filterRows(status) {
+  const rows = document.querySelectorAll('.initiative-row');
+  rows.forEach(r => {
+    r.style.display = (status === 'all' || r.dataset.status === status) ? 'flex' : 'none';
+  });
+}
+</script>
